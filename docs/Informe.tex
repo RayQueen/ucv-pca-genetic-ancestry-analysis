@@ -49,7 +49,7 @@ tabsize=4,
     top=25mm,
     bottom=25mm
 }
-\graphicspath{{C:/Users/mishi/projects/LaTeX}} % Path for images
+\graphicspath{{C:/Users/mishi/projects/LaTeX}{../src/Images}} % Path for images
 
 \title{Análisis de Componentes Principales (PCA) e Identificación de Ancestría Genética} % Document title
 \author{María Laura Reina y Victoria Ruza} % Document author
@@ -79,10 +79,31 @@ tabsize=4,
 
     \section{Objetivos}
         \subsection{Objetivo General}
+            Realizar un análisis de componentes principales (PCA) sobre una muestra de 30 individuos genotipados en 1000 SNPs, con el fin de identificar patrones de variación genética y posibles agrupamientos poblacionales, e interpretar los resultados para inferir la historia demográfica y los procesos evolutivos que han moldeado la estructura genética de la muestra analizada.
 
         \subsection{Objetivos Específicos}
+            \begin{itemize}
+                \item Preprocesar los datos genéticos de los 30 individuos, asegurando la calidad y normalización de los genotipos para su análisis.
+                \item Realizar el análisis de componentes principales (PCA) utilizando técnicas estadísticas adecuadas para datos genéticos, y visualizar los resultados en un espacio bidimensional.
+                \item Interpretar la distribución de los individuos en el espacio PCA para identificar posibles agrupamientos poblacionales, eventos de mezcla migratoria y patrones de variación genética.
+            \end{itemize}
+        \newpage
 
     \section{Análisis de los resultados}
-        
+        Al proyectar las coordenadas de los 30 individuos en el espacio bidimensional definido por los dos primeros componentes principales ($PC_1$ y $PC_2$), se identifican con claridad tres patrones demográficos diferenciados que describen la estructura y la historia genética de la muestra:
+
+        \begin{figure}[htbp]
+            \centering
+            \includegraphics[width=0.7\textwidth]{PCA-Ancestria-Genetica.png}
+            \caption{Mapa de ancestría poblacional mediante componentes principales $PC_1$ y $PC_2$.}
+        \end{figure}
+
+        \begin{itemize}
+            \item El primer componente principal ($PC_1$) actúa como un discriminador genético primario, dividiendo la muestra en dos macro-poblaciones perfectamente diferenciadas y compactas en los extremos del plano horizontal. La primera macro-población se agrupa hacia el extremo izquierdo ($PC_1 \in [-13, -9.5]$), mientras que la segunda se concentra hacia el extremo derecho ($PC_1 \in [9, 12]$). En el contexto de la genética de poblaciones, estas representan \textit{poblaciones ancestrales de referencia} homogéneas; es decir, grupos que experimentaron aislamiento reproductivo prolongado, fijando variantes alélicas diferenciadas (SNPs).
+            
+            \item La presencia de individuos distribuidos en la región central del gráfico ($PC_1 \approx 0$) constituye la evidencia matemática directa de un proceso de \textit{mezcla migratoria}. Estos sujetos no se asocian de forma pura a ninguno de los linajes de los extremos, sino que exhiben genomas híbridos. Su posición intermedia en el gráfico de dispersión refleja la combinación genética entre ambas macro-poblaciones parentales a lo largo de las generaciones.
+            
+            \item A diferencia de las macro-poblaciones de los extremos (cuya dispersión vertical es mínima), los individuos mezclados en el centro muestran una notable elongación a lo largo del eje vertical, abarcando desde $PC_2 \approx -7.5$ hasta $PC_2 \approx 6$. Este comportamiento del segundo componente principal ($PC_2$) indica que el fenómeno de mezcla no ocurrió en un único evento histórico aislado. Por el contrario, la dispersión en $PC_2$ captura la variabilidad secundaria introducida por la recombinación individual y diferentes proporciones de herencia acumuladas en sus respectivos árboles genealógicos.
+        \end{itemize}
 
 \end{document}
